@@ -1,0 +1,54 @@
+---
+---
+
+<section class="closing">
+  <div class="closing-inner reveal">
+    <p class="closing-statement">
+      Menulis adalah cara memeriksa apa yang sebenarnya dipikirkan — bukan sekadar
+      merekam kesimpulan, tapi menelusuri jalannya.
+    </p>
+    <nav class="closing-links">
+      <a href="/tentang" class="meta">Tentang</a>
+      <a href="/rss.xml" class="meta">RSS</a>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .closing {
+    background: var(--marble);
+    color: var(--paper);
+    padding: var(--space-2xl) 1.5rem;
+  }
+
+  .closing-inner {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .closing-statement {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+    font-style: italic;
+    line-height: var(--leading-body);
+    color: var(--paper);
+    margin: 0 0 var(--space-lg);
+  }
+
+  .closing-links {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-lg);
+  }
+
+  .closing-links a {
+    color: var(--stone);
+    text-decoration: none;
+    transition: color 150ms ease;
+  }
+
+  .closing-links a:hover {
+    color: var(--accent-light);
+  }
+</style>

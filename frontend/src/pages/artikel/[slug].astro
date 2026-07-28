@@ -1,0 +1,25 @@
+---
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getArticleBySlug, getPublishedArticles } from '../../lib/public-api';
+
+export async function getStaticPaths() {
+  const articles = await getPublishedArticles();
+  return articles.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const article = await getArticleBySlug(Astro.params.slug);
+---
+
+<ArticleLayout
+  title={article.title}
+  description={article.meta_description}
+  category={article.category}
+  createdAt={article.created_at}
+  updatedAt={article.updated_at}
+  article={article}
+>
+  <Fragment set:html={article.content} />
+</ArticleLayout>

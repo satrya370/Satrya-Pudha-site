@@ -1,0 +1,237 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { Image } from 'astro:assets';
+import { categoryGloss, categorySlug, type CategoryName } from '../lib/categories';
+import { CATEGORY_ARTWORK } from '../lib/artwork';
+import { formatDate } from '../lib/format-date';
+import { buildBlogPostingSchema, buildFaqSchema, buildPersonSchema } from '../lib/json-ld';
+import type { PublicArticle } from '../lib/public-api';
+
+interface Props {
+  title: string;
+  description: string;
+  category: CategoryName;
+  createdAt: string;
+  updatedAt: string;
+  article: PublicArticle;
+}
+
+const { title, description, category, createdAt, updatedAt, article } = Astro.props;
+const categoryGlossText = categoryGloss(category);
+const { image: heroImage, alt: heroAlt } = CATEGORY_ARTWORK[category];
+const canonical = Astro.url.href;
+const imageUrl = new URL(heroImage.src, Astro.site ?? Astro.url).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [buildBlogPostingSchema(article, canonical), buildPersonSchema(), buildFaqSchema(article)].filter(Boolean),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  openGraph={{
+    basic: { title, type: 'article', image: imageUrl, url: canonical },
+    article: { publishedTime: createdAt, modifiedTime: updatedAt, section: category, tags: article.tags },
+    image: { alt: heroAlt },
+  }}
+  twitter={{ card: 'summary_large_image', title, description, image: imageUrl, imageAlt: heroAlt }}
+>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+  <header class="article-hero">
+    <div class="hero-image parallax-drift">
+      <Image src={heroImage} alt={heroAlt} width={1600} height={900} loading="eager" />
+    </div>
+    <div class="hero-overlay">
+      <p class="meta category-label">{category}</p>
+      <h1 class="article-title">{title}</h1>
+      <div class="article-meta">
+        <span class="meta">Satrya Pudja</span>
+        <span class="meta">·</span>
+        <time class="meta" datetime={createdAt}>{formatDate(createdAt)}</time>
+      </div>
+    </div>
+  </header>
+
+  <article class="article-wrapper">
+    <div class="article-content prose">
+      <slot />
+    </div>
+
+    <footer class="article-footer">
+      <div class="author-bio">
+        <p><strong>Satrya Pudja</strong> adalah penulis yang tertarik pada filsafat klasik, psikologi reflektif, dan sains kognitif. Tulisannya mengeksplorasi bagaimana pemikiran filosofis dapat membawa pemahaman lebih dalam tentang pikiran dan kehidupan manusia.</p>
+      </div>
+      <div class="article-nav">
+        <a href="/" class="meta">← Kembali ke beranda</a>
+        <a href={`/kategori/${categorySlug(category)}`} class="meta">Kategori: {categoryGlossText}</a>
+      </div>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .article-wrapper {
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .article-hero {
+    position: relative;
+    min-height: 70vh;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--marble);
+  }
+
+  .hero-image {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-image :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.15) brightness(0.55);
+  }
+
+  .hero-overlay {
+    position: relative;
+    z-index: 1;
+    max-width: var(--content-max-width);
+    margin: 0 auto;
+    padding: var(--space-2xl) 1.5rem var(--space-xl);
+    width: 100%;
+  }
+
+  .category-label {
+    color: var(--accent-light);
+    margin-bottom: 1rem;
+  }
+
+  .article-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-article);
+    font-weight: 600;
+    line-height: var(--leading-display);
+    color: var(--paper);
+    margin: 0 0 1.5rem;
+  }
+
+  .article-meta {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .article-meta .meta {
+    color: var(--stone);
+  }
+
+  .prose {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    max-width: var(--measure);
+    padding: var(--space-lg) 0;
+  }
+
+  :global(.prose > p) {
+    margin: 1.5em 0;
+  }
+
+  :global(.prose > p:first-of-type::first-letter) {
+    float: left;
+    font-family: var(--font-heading);
+    font-size: 3.5em;
+    line-height: 0.82;
+    font-weight: 600;
+    padding-right: 0.08em;
+    color: var(--accent-strong);
+  }
+
+  :global(.prose > h2) {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    margin-top: var(--space-lg);
+    margin-bottom: 1rem;
+  }
+
+  :global(.prose > h3) {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    margin-top: var(--space-lg);
+    margin-bottom: 0.75rem;
+  }
+
+  :global(.prose blockquote) {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    font-style: italic;
+    line-height: var(--leading-body);
+    color: var(--foreground);
+    margin: var(--space-lg) 0;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--accent);
+  }
+
+  :global(.prose figure) {
+    margin: var(--space-lg) 0;
+  }
+
+  :global(.prose figcaption) {
+    font-family: var(--font-meta);
+    font-size: var(--text-meta);
+    text-align: center;
+    color: var(--muted-foreground);
+    margin-top: 0.75rem;
+  }
+
+  .article-footer {
+    padding: var(--space-xl) 0;
+    border-top: var(--rule-hair) solid var(--border);
+  }
+
+  .author-bio {
+    margin-bottom: var(--space-lg);
+    padding-bottom: var(--space-lg);
+    border-bottom: var(--rule-hair) solid var(--border);
+  }
+
+  .author-bio p {
+    margin: 0;
+    line-height: var(--leading-body);
+    color: var(--muted-foreground);
+  }
+
+  .article-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .article-nav a {
+    text-decoration: none;
+    color: var(--accent-strong);
+    transition: color 150ms ease;
+  }
+
+  .article-nav a:hover {
+    color: var(--accent-strong);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .article-title {
+      font-size: clamp(1.75rem, 4vw, 2.25rem);
+    }
+
+    :global(.prose blockquote) {
+      font-size: 1.25rem;
+      padding-left: 1rem;
+    }
+  }
+</style>

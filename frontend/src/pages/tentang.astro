@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ClosingSection from '../components/ClosingSection.astro';
+import { AUTHOR_BIO_TEXT } from '../lib/json-ld';
+---
+
+<BaseLayout
+  title="Tentang | Satrya Pudja"
+  description="Tentang Satrya Pudja dan tulisan-tulisan reflektifnya tentang filsafat, psikologi, dan sains kognitif."
+>
+  <main class="about-page">
+    <header class="about-header">
+      <p class="meta">Tentang penulis</p>
+      <h1>Satrya Pudja</h1>
+    </header>
+    <article class="about-content">
+      <p class="lead">Menulis untuk berpikir lebih jernih tentang makna, pikiran, dan kondisi manusia.</p>
+      <p>{AUTHOR_BIO_TEXT} Melalui tulisan, saya mencoba tinggal lebih lama bersama pertanyaan-pertanyaan yang biasanya ingin segera kita tutup dengan jawaban.</p>
+      <p>Blog ini memuat pembacaan atas gagasan-gagasan filsafat klasik dan modern, filsafat ilmu, serta opini psikologis yang berangkat dari pengalaman manusia sehari-hari.</p>
+    </article>
+  </main>
+  <ClosingSection />
+</BaseLayout>
+
+<style>
+  .about-page { max-width: var(--content-max-width); margin: 0 auto; padding: var(--space-2xl) 1.5rem var(--space-xl); }
+  .about-header { padding-bottom: var(--space-lg); border-bottom: var(--rule-thick) solid var(--foreground); }
+  .about-header h1 { font-size: var(--text-display); margin: var(--space-xs) 0 0; }
+  .about-content { max-width: var(--measure); padding-top: var(--space-xl); }
+  .about-content p { margin: 0 0 var(--space-lg); }
+  .about-content .lead { font-family: var(--font-heading); font-size: var(--text-feature); font-style: italic; line-height: var(--leading-title); }
+</style>

@@ -1,0 +1,9 @@
+name = "satryapudja-api"
+main = "src/index.ts"
+compatibility_date = "2025-07-10"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "satryapudja-db"
+database_id = "local-dev"

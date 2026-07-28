@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  date: string;
+  artwork: ImageMetadata;
+  artworkAlt: string;
+}
+
+const { slug, title, excerpt, category, date, artwork, artworkAlt } = Astro.props;
+---
+
+<article class="featured">
+  <div class="featured-image reveal">
+    <Image src={artwork} alt={artworkAlt} width={700} height={880} loading="eager" />
+  </div>
+  <div class="featured-text reveal">
+    <p class="meta category-label">{category}</p>
+    <h2 class="featured-title">
+      <a href={`/artikel/${slug}`}>{title}</a>
+    </h2>
+    <p class="featured-excerpt">{excerpt}</p>
+    <p class="meta featured-date">{date}</p>
+  </div>
+</article>
+
+<style>
+  .featured {
+    position: relative;
+    max-width: 90rem;
+    margin: 0 auto;
+    padding: var(--space-2xl) 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+    align-items: center;
+    gap: 0;
+  }
+
+  .featured-image {
+    height: 30rem;
+    overflow: hidden;
+    background: var(--marble-soft);
+    margin-left: -1.5rem;
+  }
+
+  .featured-image :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.1);
+  }
+
+  .featured-text {
+    position: relative;
+    margin-left: -3rem;
+    margin-top: 3rem;
+    background: var(--paper);
+    padding: var(--space-lg);
+    max-width: 32rem;
+    z-index: 2;
+  }
+
+  .category-label {
+    color: var(--accent-strong);
+    margin-bottom: 0.75rem;
+  }
+
+  .featured-title {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    line-height: var(--leading-display);
+    margin-bottom: 1rem;
+  }
+
+  .featured-title a {
+    color: var(--ink);
+    text-decoration: none;
+    background-image: linear-gradient(var(--accent-strong), var(--accent-strong));
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 250ms ease;
+  }
+
+  .featured-title a:hover {
+    background-size: 100% 2px;
+  }
+
+  .featured-excerpt {
+    color: var(--muted-foreground);
+    margin: 0.75rem 0;
+    line-height: var(--leading-body);
+  }
+
+  .featured-date {
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .featured {
+      grid-template-columns: 1fr;
+    }
+
+    .featured-image {
+      margin-left: 0;
+      height: 16rem;
+    }
+
+    .featured-text {
+      margin-left: 0;
+      margin-top: -3rem;
+      max-width: none;
+    }
+  }
+</style>

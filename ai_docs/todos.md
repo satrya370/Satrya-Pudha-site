@@ -5,21 +5,23 @@
 
 ## Chapter 1 — Fondasi Astro & Design System
 
-- [ ] Setup project Astro (`npm create astro@latest`), `output: 'static'`
-- [ ] Setup design tokens (CSS variables palet + font sesuai `IMPLEMENTATION_PLAN.md` §7)
-- [ ] Setup Google Fonts (Cormorant Garamond + Libre Baskerville)
-- [ ] Bangun 1 halaman contoh (beranda ATAU 1 artikel statis dengan data dummy) untuk direview user sebelum lanjut
-- [ ] Repo GitHub dibuat, commit awal
+- [x] Setup project Astro (`npm create astro@latest`), `output: 'static'` -> 001
+- [x] Setup design tokens (CSS variables palet + font sesuai `IMPLEMENTATION_PLAN.md` §7) -> 001
+- [x] Setup Google Fonts (Cormorant Garamond + Libre Baskerville) -> 001
+- [x] Bangun 1 halaman contoh (beranda dengan data dummy) untuk direview user sebelum lanjut -> 001
+- [x] Repo git lokal dibuat, commit awal -> 001 (catatan: repo GitHub remote belum dibuat — commit baru lokal, push ke GitHub menyusul saat dibutuhkan untuk Cloudflare Pages di Chapter 6)
+- [x] Tingkatkan kualitas visual beranda (hasil review user: terlalu sederhana) — masthead majalah, skala tipografi, tekstur kertas -> 004 (ditolak) -> 005
+- [x] Bangun halaman artikel `/artikel/[slug]` versi statis-dummy untuk validasi pengalaman baca sebelum Chapter 4 -> 004 (ditolak) -> 005
 
 ## Chapter 2 — Backend & Database
 
-- [ ] Setup Cloudflare Worker project + Hono
-- [ ] Setup Cloudflare D1, jalankan migrasi skema `articles` (lihat `IMPLEMENTATION_PLAN.md` §2)
-- [ ] Endpoint `POST /api/articles` (auth API key)
-- [ ] Endpoint `GET /api/articles` + `GET /api/articles/:slug` (publik, hanya `status='published'`)
-- [ ] Endpoint `POST /api/admin/login` (password statis → session)
-- [ ] Endpoint `GET /api/admin/articles`, `PUT /api/admin/articles/:id`, `DELETE /api/admin/articles/:id` (auth session admin)
-- [ ] Trigger Cloudflare Pages Deploy Hook dari dalam Worker setelah create/publish/edit
+- [x] Setup Cloudflare Worker project + Hono -> 002
+- [x] Setup Cloudflare D1, jalankan migrasi skema `articles` (lihat `IMPLEMENTATION_PLAN.md` §2) -> 002
+- [x] Endpoint `POST /api/articles` (auth API key) -> 002
+- [x] Endpoint `GET /api/articles` + `GET /api/articles/:slug` (publik, hanya `status='published'`) -> 002
+- [x] Endpoint `POST /api/admin/login` (password statis → session) -> 003
+- [x] Endpoint `GET /api/admin/articles`, `PUT /api/admin/articles/:id`, `DELETE /api/admin/articles/:id` (auth session admin) -> 003
+- [ ] Trigger Cloudflare Pages Deploy Hook dari dalam Worker setelah create/publish/edit -> 008
 
 ## Chapter 3 — Integrasi n8n
 
@@ -30,23 +32,23 @@
 
 ## Chapter 4 — Halaman publik & SEO/GEO
 
-- [ ] Halaman beranda (daftar artikel published)
-- [ ] Halaman `/artikel/[slug]` (generate statis dari `GET /api/articles`)
-- [ ] Halaman `/kategori/[kategori]`
-- [ ] Halaman `/tentang`
-- [ ] Pasang `astro-seo` (meta/OG/Twitter Card/canonical)
-- [ ] Pasang `@astrojs/sitemap`
-- [ ] Pasang `@astrojs/rss` (`/rss.xml`)
-- [ ] `public/robots.txt` (`Allow: /`)
-- [ ] `public/llms.txt` — generate saat build dari data artikel
-- [ ] JSON-LD (`BlogPosting` + `Person` + `FAQPage`) di layout artikel
+- [x] Halaman beranda (daftar artikel published) -> 007 (ganti sumber dari dummy CP005 ke API asli)
+- [x] Halaman `/artikel/[slug]` (generate statis dari `GET /api/articles`) -> 007
+- [x] Halaman `/kategori/[kategori]` -> 007
+- [x] Halaman `/tentang` -> 007
+- [x] Pasang `astro-seo` (meta/OG/Twitter Card/canonical) -> 007
+- [x] Pasang `@astrojs/sitemap` -> 007
+- [x] Pasang `@astrojs/rss` (`/rss.xml`) -> 007
+- [x] `public/robots.txt` (`Allow: /`) -> 007
+- [x] `public/llms.txt` — generate saat build dari data artikel -> 007
+- [x] JSON-LD (`BlogPosting` + `Person` + `FAQPage`) di layout artikel -> 007
 
 ## Chapter 5 — Admin panel
 
-- [ ] Halaman `/admin/login`
-- [ ] Halaman `/admin` — list semua artikel (draft + published), status badge
-- [ ] Form edit artikel (title, content, meta_description, category, tags, status)
-- [ ] Tombol Publish (ubah status + trigger rebuild) & Hapus
+- [x] Halaman `/admin/login` -> 006
+- [x] Halaman `/admin` — list semua artikel (draft + published), status badge -> 006
+- [x] Form edit artikel (title, content, meta_description, category, tags, status) -> 006
+- [x] Tombol Publish (ubah status + trigger rebuild) & Hapus -> 006
 
 ## Chapter 6 — Deploy & verifikasi live
 

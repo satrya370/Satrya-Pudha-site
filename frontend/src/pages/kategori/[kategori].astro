@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EssayIndex from '../../components/EssayIndex.astro';
+import ClosingSection from '../../components/ClosingSection.astro';
+import { CATEGORY_ARTWORK } from '../../lib/artwork';
+import { CATEGORIES, categoryGloss, categorySlug, type CategoryName } from '../../lib/categories';
+import { formatDate } from '../../lib/format-date';
+import { getPublishedArticles } from '../../lib/public-api';
+
+export function getStaticPaths() {
+  return (Object.keys(CATEGORIES) as CategoryName[]).map((category) => ({
+    params: { kategori: categorySlug(category) },
+    props: { category },
+  }));
+}
+
+const category = Astro.props.category as CategoryName;
+const articles = (await getPublishedArticles()).filter((article) => article.category === category);
+const essays = articles.map((article) => ({
+  slug: article.slug,
+  title: article.title,
+  category: article.category,
+  date: formatDate(article.created_at),
+  artwork: CATEGORY_ARTWORK[article.category].image,
+  artworkAlt: CATEGORY_ARTWORK[article.category].alt,
+}));
+---
+
+<BaseLayout
+  title={`${categoryGloss(category)} | Satrya Pudja`}
+  description={`Artikel tentang ${categoryGloss(category)} dari Satrya Pudja.`}
+>
+  <main class="category-page">
+    <header class="category-header">
+      <p class="meta">Kategori</p>
+      <h1>{categoryGloss(category)}</h1>
+      <p>{category}</p>
+    </header>
+    <EssayIndex essays={essays} />
+  </main>
+  <ClosingSection />
+</BaseLayout>
+
+<style>
+  .category-page { padding-top: var(--space-2xl); }
+  .category-header { max-width: var(--content-max-width); margin: 0 auto; padding: 0 1.5rem var(--space-xl); border-bottom: var(--rule-thick) solid var(--foreground); }
+  .category-header h1 { font-size: var(--text-feature); margin: var(--space-xs) 0; }
+  .category-header p:last-child { margin: 0; color: var(--muted-foreground); }
+</style>

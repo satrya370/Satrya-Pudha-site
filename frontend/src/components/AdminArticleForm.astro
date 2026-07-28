@@ -1,0 +1,46 @@
+<form class="admin-form" id="article-form" hidden>
+  <div class="form-heading">
+    <div>
+      <p class="meta">Edit artikel</p>
+      <h2 id="form-title">Artikel</h2>
+    </div>
+    <button class="text-button" id="cancel-edit" type="button">Batal</button>
+  </div>
+
+  <label>
+    Judul
+    <input id="article-title" name="title" required />
+  </label>
+  <label>
+    Meta description
+    <textarea id="article-meta" name="meta_description" rows="3" required></textarea>
+  </label>
+  <label>
+    Kategori
+    <select id="article-category" name="category" required>
+      <option value="Classical & Modern Philosophy">Classical &amp; Modern Philosophy</option>
+      <option value="Philosophy of Science">Philosophy of Science</option>
+      <option value="Psychological Opinion & Perspective">Psychological Opinion &amp; Perspective</option>
+    </select>
+  </label>
+  <label>
+    Tags <span class="field-hint">pisahkan dengan koma</span>
+    <input id="article-tags" name="tags" />
+  </label>
+  <label>
+    Status
+    <select id="article-status" name="status" required>
+      <option value="draft">Draft</option>
+      <option value="published">Published</option>
+    </select>
+  </label>
+  <label>
+    Konten HTML
+    <textarea id="article-content" name="content" rows="18" required></textarea>
+  </label>
+
+  <div class="form-actions">
+    <button class="primary-button" type="submit" id="save-article">Simpan perubahan</button>
+    <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
+  </div>
+</form>

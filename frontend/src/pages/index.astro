@@ -1,139 +1,44 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Cover from '../components/Cover.astro';
+import FeaturedEssay from '../components/FeaturedEssay.astro';
+import EssayIndex from '../components/EssayIndex.astro';
+import ClosingSection from '../components/ClosingSection.astro';
+import { CATEGORY_ARTWORK } from '../lib/artwork';
+import { getPublishedArticles } from '../lib/public-api';
+import { formatDate } from '../lib/format-date';
 
-// Data contoh sementara — akan diganti fetch ke backend API di Chapter 2-4.
-const articles = [
-  {
-    slug: 'akrasia-aristoteles',
-    title: 'Akrasia Aristoteles: Bertindak Melawan Pengetahuan',
-    excerpt:
-      'Aristoteles menyebut kondisi ini akrasia, dan penjelasannya masih lebih tajam daripada kebanyakan nasihat produktivitas hari ini.',
-    category: 'Classical & Modern Philosophy',
-    date: '28 Juli 2026',
-  },
-  {
-    slug: 'stoic-ethics-kebajikan',
-    title: 'Stoic Ethics: Mengapa Kebajikan Penting',
-    excerpt:
-      'Stoic ethics menempatkan kebajikan sebagai satu-satunya kebaikan sejati — bukan kenyamanan, status, atau keberuntungan.',
-    category: 'Classical & Modern Philosophy',
-    date: '27 Juli 2026',
-  },
-];
+const [featured, ...rest] = await getPublishedArticles();
+
+const essays = rest.map((article) => ({
+  slug: article.slug,
+  title: article.title,
+  category: article.category,
+  date: formatDate(article.created_at),
+  artwork: CATEGORY_ARTWORK[article.category].image,
+  artworkAlt: CATEGORY_ARTWORK[article.category].alt,
+}));
 ---
 
 <BaseLayout
   title="Satrya Pudja"
   description="Blog reflektif tentang filsafat klasik & modern serta psikologi."
 >
-  <header class="site-header">
-    <p class="site-name">Satrya Pudja</p>
-    <p class="tagline">Menulis untuk berpikir lebih jernih tentang makna, pikiran, dan kondisi manusia.</p>
-  </header>
+  <Cover />
 
-  <main class="article-list">
-    {
-      articles.map((article) => (
-        <article class="article-item">
-          <p class="article-category">{article.category}</p>
-          <h2>
-            <a href={`/artikel/${article.slug}`}>{article.title}</a>
-          </h2>
-          <p class="article-excerpt">{article.excerpt}</p>
-          <p class="article-date">{article.date}</p>
-        </article>
-      ))
-    }
-  </main>
+  {featured && (
+    <FeaturedEssay
+      slug={featured.slug}
+      title={featured.title}
+       excerpt={featured.meta_description}
+      category={featured.category}
+       date={formatDate(featured.created_at)}
+      artwork={CATEGORY_ARTWORK[featured.category].image}
+      artworkAlt={CATEGORY_ARTWORK[featured.category].alt}
+    />
+  )}
 
-  <footer class="site-footer">
-    <a href="/tentang">Tentang</a>
-  </footer>
+  <EssayIndex essays={essays} />
+
+  <ClosingSection />
 </BaseLayout>
-
-<style>
-  .site-header,
-  .article-list,
-  .site-footer {
-    max-width: var(--content-max-width);
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .site-header {
-    padding-top: 4rem;
-    padding-bottom: 3rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .site-name {
-    font-family: var(--font-heading);
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin: 0 0 0.5rem;
-  }
-
-  .tagline {
-    color: var(--muted-foreground);
-    font-size: 1rem;
-    margin: 0;
-  }
-
-  .article-list {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
-  }
-
-  .article-item {
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .article-item:last-child {
-    border-bottom: none;
-  }
-
-  .article-category {
-    font-family: var(--font-body);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    margin: 0 0 0.5rem;
-  }
-
-  .article-item h2 {
-    font-size: 1.75rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .article-item h2 a {
-    color: var(--foreground);
-    text-decoration: none;
-  }
-
-  .article-item h2 a:hover {
-    color: var(--accent);
-  }
-
-  .article-excerpt {
-    color: var(--muted-foreground);
-    margin: 0 0 0.75rem;
-  }
-
-  .article-date {
-    font-size: 0.85rem;
-    color: var(--muted-foreground);
-    margin: 0;
-  }
-
-  .site-footer {
-    padding-bottom: 4rem;
-    font-size: 0.9rem;
-  }
-
-  .site-footer a {
-    color: var(--muted-foreground);
-    text-decoration: underline;
-  }
-</style>

@@ -7,6 +7,7 @@ frontend/node_modules/
 backend/dist/
 backend/node_modules/
 backend/.wrangler/
+backend/.dev.vars
 
 # common
 npm-debug.log*
@@ -14,3 +15,6 @@ npm-debug.log*
 .env
 .env.production
 .idea/
+
+# tooling artifacts (screenshots dari verifikasi visual, bukan bagian app)
+.playwright-mcp/

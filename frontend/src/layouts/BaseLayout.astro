@@ -1,31 +1,52 @@
 ---
+import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import { SEO } from 'astro-seo';
 import '../styles/tokens.css';
+import '../styles/motion.css';
+import PaperTexture from '../components/PaperTexture.astro';
+import SiteNav from '../components/SiteNav.astro';
 
 interface Props {
   title: string;
   description: string;
+  canonical?: string;
+  openGraph?: Parameters<typeof SEO>[0]['openGraph'];
+  twitter?: Parameters<typeof SEO>[0]['twitter'];
 }
 
-const { title, description } = Astro.props;
+const { title, description, canonical, openGraph, twitter } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="id">
   <head>
+    <script is:inline>
+      function applyStoredTheme() {
+        const stored = localStorage.getItem('theme');
+        const theme = stored ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+      }
+      applyStoredTheme();
+      document.addEventListener('astro:after-swap', applyStoredTheme);
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <SEO title={title} description={description} canonical={canonical} openGraph={openGraph} twitter={twitter} />
+    <slot name="head" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
+    <Font cssVariable="--font-cormorant" preload />
+    <Font cssVariable="--font-baskerville" preload />
+    <Font cssVariable="--font-public-sans" />
+
+    <ClientRouter />
   </head>
   <body>
-    <slot />
+    <PaperTexture />
+    <SiteNav />
+    <div style="position: relative; z-index: 2;">
+      <slot />
+    </div>
   </body>
 </html>
