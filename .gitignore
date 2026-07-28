@@ -1,0 +1,16 @@
+# Astro frontend
+frontend/dist/
+frontend/.astro/
+frontend/node_modules/
+
+# Cloudflare Worker backend (Chapter 2)
+backend/dist/
+backend/node_modules/
+backend/.wrangler/
+
+# common
+npm-debug.log*
+.DS_Store
+.env
+.env.production
+.idea/
